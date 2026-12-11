@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+.vercel/
+
+# Environment variables (keep template tracked)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
