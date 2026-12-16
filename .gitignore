@@ -6,6 +6,9 @@ dist/
 .astro/
 .vercel/
 
+# Large unoptimized video master (keep locally; deploy CHAF-Banner-Loop-optimized.mp4)
+public/CHAF-Banner-Loop-web-safe.mp4
+
 # Environment variables (keep template tracked)
 .env
 .env.*

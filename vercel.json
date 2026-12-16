@@ -5,6 +5,16 @@
       "source": "/home/",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php/:path*",
+      "destination": "/:path*",
+      "statusCode": 301
     }
   ]
 }

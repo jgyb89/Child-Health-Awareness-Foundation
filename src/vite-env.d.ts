@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
+  readonly PUBLIC_WORDPRESS_MEDIA_ORIGIN?: string;
   readonly PUBLIC_WORDPRESS_API_URL?: string;
   readonly PUBLIC_WORDPRESS_GRAPHQL_URL?: string;
   readonly PUBLIC_WORDPRESS_FORM_ENDPOINT?: string;

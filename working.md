@@ -1,7 +1,7 @@
 # Working Architecture & Setup Notes — Child Health Awareness Foundation
 
-**Last Updated:** 2026-12-11
-**Reference Template:** `SOP-TEMPLATE-STAGE-1` (`Stage1-Headless-WP-Astro-Vercel-Template-Setup-Guide.md` v1.1.0)
+**Last Updated:** 2026-12-11  
+**Reference Template:** `SOP-TEMPLATE-STAGE-1` (`Stage1-Headless-WP-Astro-Vercel-Template-Setup-Guide.md` v1.1.0)  
 **Target Stack:** Decoupled Headless WordPress + Vite / TypeScript (first TS rendition, Astro-migration-ready) on Vercel
 
 ---
@@ -28,7 +28,7 @@ Where project requirements diverge from the Good Rep Media Stage 1 template, the
 1. **Vite + TypeScript (First TS Rendition) instead of Astro + JS/JSX**
    - The Stage 1 guide scaffolds directly with Astro (`astro.config.mjs`) and `.js` / `.jsx` modules.
    - This project starts on **Vite + strict TypeScript** (`strict: true`, `noUncheckedIndexedAccess: true`) as our first TypeScript rendition of the decoupled template.
-   - All Stage 1 directories (`src/{assets,components,config,data,layouts,lib,pages,styles}`, `public/fonts`), `envPrefix: 'PUBLIC_'`, `server.port: 4321`, `build.outDir: 'dist'`, and `vercel.json` (`trailingSlash: true`, `/home/` -> `/` `301`) are preserved so migrating to Astro later requires minimal structural change.
+   - All Stage 1 directories (`src/{assets,components,config,data,layouts,lib,pages,styles}`, `public/fonts`), `envPrefix: 'PUBLIC_'`, `server.port: 4321`, `build.outDir: 'dist'`, and `vercel.json` (`trailingSlash: true`, `/home/` -> `/` `301`, `/index.php/*` -> `/*` `301`) are preserved so migrating to Astro later requires minimal structural change.
 
 2. **No Gravity Forms — WordPress Native Form Handling + SiteGround Mail**
    - Omit `gravityforms` and `wp-graphql-gravity-forms` plugins and the `submitGfForm` GraphQL mutation.
@@ -44,52 +44,66 @@ Where project requirements diverge from the Good Rep Media Stage 1 template, the
    - Added **Prettier** (`.prettierrc`, `.prettierignore`, `format` / `format:check` scripts) for consistent formatting across `.ts`, `.tsx`, `.css`, `.html`, `.json`, and `.md` files.
    - All `@types/*` packages (e.g., `@types/node`, and later `@types/react`, `@types/react-dom`) must be installed in `devDependencies`, **not** `dependencies` (correcting the Stage 1 guide's `package.json` example).
 
-5. **SiteGround + Vercel DNS Cutover**
+5. **SiteGround + Vercel DNS Cutover & Media Origin**
    - WordPress lives on SiteGround (`wp.bd-chaf.com`).
    - Do **not** create a webroot/addon domain for `bd-chaf.com` inside SiteGround/cPanel Domains if DNS points to Vercel; manage the apex `A` record / `www` or staging `CNAME` directly in DNS Zone Editor per the Stage 1 Golden Rule.
+   - `PUBLIC_WORDPRESS_MEDIA_ORIGIN` defaults to `https://bd-chaf.com` prior to DNS cutover so existing WordPress media paths load immediately; switch `PUBLIC_WORDPRESS_MEDIA_ORIGIN=https://wp.bd-chaf.com` in Vercel environment variables at cutover.
+
+6. **Visual System Rules**
+   - **Zero pill shapes:** No `9999px`, `50px`, or circular/pill buttons or badges anywhere in CSS.
+   - **Consistent `8px` radius:** Buttons, images, cards, inputs, badges, video containers, and dialogs share `border-radius: 8px` (`--radius`).
+   - **Negative space:** Preserve generous editorial breathing room around typography, 50/50 split sections, and white surface cards.
 
 ---
 
-## 3. TypeScript Alignment Guide (First TS Rendition)
+## 3. Hero Background Video & Media Optimization Notes
+
+### Compression Results (`CHAF-Banner-Loop-web-safe.mp4`)
+
+| File                                                                                   | Resolution  | Bitrate      | File Size                  | `moov` Placement                    | Notes                                                                                       |
+| -------------------------------------------------------------------------------------- | ----------- | ------------ | -------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| `public/CHAF-Banner-Loop-web-safe.mp4` (original)                                      | `1920×1080` | `~20.1 Mbps` | `88.9 MB` (`88,928,690 B`) | Fast-start (`ftyp -> moov -> mdat`) | Kept locally & ignored in `.gitignore`; too heavy for web autoplay.                         |
+| `public/CHAF-Banner-Loop-optimized.mp4` (via `avconvert --preset PresetMediumQuality`) | `568×320`   | `712 kbps`   | `3.0 MB` (`3,167,031 B`)   | Fast-start (`ftyp -> moov -> mdat`) | **96.4% smaller**; suitable behind dark hero scrim (`rgba(21, 24, 71, 0.72)`).              |
+| `public/images/hero-poster.jpg` (via `qlmanage` + `sips`)                              | `1920×1080` | —            | `189 KB`                   | —                                   | Immediate LCP poster image before video streams or when `prefers-reduced-motion` is active. |
+
+### Optional Further Video Compression (`ffmpeg`)
+
+`ffmpeg` is not currently installed on this machine, so `avconvert` (`PresetMediumQuality`) was used. If you install `ffmpeg` later (`brew install ffmpeg`), you can produce a crisp `1280×720` **video-only** (muted, audio track stripped) MP4 around ~2.5–4 MB with:
+
+```bash
+ffmpeg -i public/CHAF-Banner-Loop-web-safe.mp4 \
+  -an -vf "scale=1280:-2" -c:v libx264 -crf 28 -preset slow -movflags +faststart \
+  public/CHAF-Banner-Loop-optimized.mp4
+```
+
+### Should We Use YouTube Instead of Self-Hosted Video?
+
+- **Hero Background Loop (`/`):** **Keep self-hosted / CDN MP4 (do NOT use YouTube).**
+  - A muted looping hero background should remain a native `<video muted autoplay loop playsinline preload="metadata" poster="/images/hero-poster.jpg">`.
+  - Embedding a YouTube `<iframe>` for a background loop loads ~800 KB+ of third-party scripts, flashes YouTube chrome/titles/related-video overlays, fails autoplay on iOS Low Power Mode or strict content blockers, and hurts LCP/TBT.
+  - **Before deploying to Vercel:** Move the raw `85 MB` `public/CHAF-Banner-Loop-web-safe.mp4` out of `public/` into an external archive folder (or ensure build excludes it), because Vite copies everything inside `public/` into `dist/`.
+- **Feature / Broadcast Videos (`/goodwill-ambassador/` and `/video/`):** **YouTube is recommended once CHAF's channel is set up.**
+  - Hosting the Pandit Gaurav Mazumdar clip and BTV/MyTV broadcasts on YouTube (`youtube-nocookie.com`) with a lightweight click-to-play poster facade saves WordPress bandwidth and gives visitors adaptive streaming + captions. Until the channel is ready, those `<video>` elements use `loading="lazy"` and `preload="metadata"` directly from WordPress media.
+
+---
+
+## 4. TypeScript Alignment Guide (First TS Rendition)
 
 Follow these conventions as the codebase grows:
 
-1. **File Extensions & Naming**
-   - Use `.ts` for modules (`src/config/site.ts`, `src/lib/api.ts`) and `.d.ts` / `src/types/*.ts` for shared domain contracts (`src/types/wordpress.ts`).
-   - Use `.tsx` if/when React islands are introduced.
-   - Avoid `.js`/`.jsx` files so all code benefits from TypeScript checking.
-
-2. **Strict Compiler Rules (`tsconfig.json`)**
-   - `strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`, `noFallthroughCasesInSwitch: true`, and `noUncheckedIndexedAccess: true` are enabled.
-   - Always narrow array/record lookups (`arr[0]`, `obj[slug]`) and handle `undefined` explicitly rather than using non-null assertions (`!`).
-   - Run `npm run typecheck` (`tsc --noEmit`) before builds and commits.
-
-3. **Environment Variables (`src/vite-env.d.ts`)**
-   - Vite only exposes environment variables prefixed with `PUBLIC_` (`envPrefix: 'PUBLIC_'` in `vite.config.ts`).
-   - Never put secrets, SMTP credentials, or private WP keys in `PUBLIC_*` variables.
-   - Register every new `PUBLIC_*` variable as `readonly` inside `ImportMetaEnv` in `src/vite-env.d.ts`.
-
-4. **WordPress API & Form Contracts (`src/types/wordpress.ts`)**
-   - Keep REST/GraphQL response types and form submission payloads centralized in `src/types/wordpress.ts`.
-   - Validate external API JSON at runtime before trusting optional fields (`yoast_head_json`, `acf`, `_embedded['wp:featuredmedia']`, `templatePageFields`).
-
-5. **`devDependencies` vs `dependencies`**
-   - Keep `typescript`, `vite`, `prettier`, and all `@types/*` packages in `devDependencies`.
-   - Runtime libraries (e.g., `isomorphic-dompurify`, `@fontsource/*`, `gsap`, `react`) go in `dependencies` only when needed.
-
-6. **Future Astro Migration Path**
-   - When transitioning to Astro:
-     - Install `astro`, `@astrojs/react`, `@astrojs/sitemap` (keeping `@types/*` in `devDependencies`).
-     - Update `tsconfig.json` to `"extends": "astro/tsconfigs/strict"` while preserving `noUncheckedIndexedAccess` and `src/types/`.
-     - Replace `vite.config.ts` with `astro.config.mjs` (carrying over `envPrefix`, `resolve.dedupe`, and `trailingSlash: 'always'`).
-     - Reuse `src/config/site.ts`, `src/types/wordpress.ts`, `src/lib/api.ts`, and `src/styles/global.css` directly.
+1. **File Extensions & Naming:** Use `.ts` for modules (`src/config/site.ts`, `src/data/*.ts`, `src/components/*.ts`, `src/pages/*.ts`) and `.d.ts` / `src/types/*.ts` for shared domain contracts.
+2. **Strict Compiler Rules (`tsconfig.json`):** `strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`, `noFallthroughCasesInSwitch: true`, and `noUncheckedIndexedAccess: true` are enabled. Narrow indexed lookups explicitly rather than using `!`.
+3. **Environment Variables (`src/vite-env.d.ts`):** Register every `PUBLIC_*` variable as `readonly` inside `ImportMetaEnv`. Never store secrets or SMTP credentials in `PUBLIC_*` variables.
+4. **Native HTML & Accessibility Patterns:** Use `<dialog>` for modals/lightboxes, `<button type="button">` with `aria-expanded` for navigation dropdowns, visible `<label>` elements stacked above form inputs, `:user-invalid` instead of raw `:invalid`, and `prefers-reduced-motion` guards on autoplaying media.
+5. **Static Pre-Rendering:** `vite.config.ts` pre-renders every canonical route in `dist/<route>/index.html` with route-specific `<title>`, `<meta name="description">`, `<link rel="canonical">`, and `noindex,follow` on `/thankyou/`.
+6. **Future Astro Migration Path:** `src/config/site.ts`, `src/types/wordpress.ts`, `src/data/*`, and `src/styles/global.css` carry directly into Astro with `tsconfig.json` extending `astro/tsconfigs/strict`.
 
 ---
 
-## 4. Open Items & Next Steps
+## 5. Open Items & Next Steps
 
-- [ ] Confirm recipient email address for WordPress `wp_mail()` contact form forwarding (configured on `wp.bd-chaf.com`).
-- [ ] Confirm brand identity values for `src/config/site.ts` (phone, contact email, street/city/state/postal/country, brand palette, typography).
-- [ ] Confirm whether WP content will be fetched via `/wp-json/wp/v2` (default) or `/graphql`, and verify CORS + MU-plugin endpoint on `https://wp.bd-chaf.com`.
-- [ ] Design & implement static layout, pages (`/`, `/about/`, `/contact/`, `/thankyou/`), and native WordPress form UI.
-- [ ] Circle back to GA4 / conversion analytics after design and development are complete.
+- [ ] Move `public/CHAF-Banner-Loop-web-safe.mp4` out of `public/` before final Vercel production push (so `dist/` ships only the 3 MB optimized loop).
+- [ ] Confirm recipient email address for WordPress `wp_mail()` contact form forwarding on SiteGround (`https://wp.bd-chaf.com/wp-json/chaf/v1/contact`).
+- [ ] Confirm any updates to organization phone, street address (`Dhaka-1205` vs `Dhaka-1207`), or office hours in `src/config/site.ts`.
+- [ ] Upload broadcast clips (`Gourav-Mazumdar.mp4`, `MyTv.mp4`, `Btv.mp4`) to YouTube if desired and swap in `youtube-nocookie.com` embeds.
+- [ ] Circle back to GA4 / conversion analytics (`TrackingHead` + `PUBLIC_GA_MEASUREMENT_ID`) after design sign-off.
