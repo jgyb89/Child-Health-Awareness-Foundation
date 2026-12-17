@@ -424,7 +424,7 @@ a:hover {
   inline-size: 46px;
   block-size: 50px;
   object-fit: contain;
-  border-radius: var(--radius);
+  border-radius: 0;
   flex-shrink: 0;
 }
 
@@ -1587,6 +1587,7 @@ dialog.lightbox::backdrop {
   inline-size: 44px;
   block-size: 48px;
   object-fit: contain;
+  border-radius: 0;
 }
 
 .footer-heading {
