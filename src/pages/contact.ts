@@ -1,6 +1,7 @@
 import { renderInquiryForm } from '../components/InquiryForm.ts';
 import { CONTACT_INFO, SITE_NAME } from '../config/site.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon } from '../lib/icons.ts';
 import { renderPageHero } from './shared.ts';
 
 export function renderContactPage(): string {
@@ -18,6 +19,7 @@ export function renderContactPage(): string {
           <div class="split__body">
             <div class="grid" style="gap: 1.25rem;">
               <article class="card card--flat card--tinted">
+                <div class="card__icon">${renderIcon('location_on', { size: 22 })}</div>
                 <div class="card__body">
                   <h2 class="card__title">Find Us</h2>
                   <p>${escapeHtml(CONTACT_INFO.streetAddress)}<br />${escapeHtml(CONTACT_INFO.city)}-${escapeHtml(CONTACT_INFO.postalCode)}, ${escapeHtml(CONTACT_INFO.country)}</p>
@@ -26,13 +28,12 @@ export function renderContactPage(): string {
               </article>
 
               <article class="card card--flat card--tinted">
+                <div class="card__icon">${renderIcon('call', { size: 22 })}</div>
                 <div class="card__body">
                   <h2 class="card__title">Phone &amp; Direct Email</h2>
-                  <p>
-                    <strong>Phone:</strong> <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a><br />
-                    <strong>Email:</strong> <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a><br />
-                    <strong>Hours:</strong> ${escapeHtml(CONTACT_INFO.hours)}
-                  </p>
+                  <p class="icon-line">${renderIcon('call', { size: 18 })}<span><strong>Phone:</strong> <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></span></p>
+                  <p class="icon-line">${renderIcon('mail', { size: 18 })}<span><strong>Email:</strong> <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a></span></p>
+                  <p class="icon-line">${renderIcon('schedule', { size: 18 })}<span><strong>Hours:</strong> ${escapeHtml(CONTACT_INFO.hours)}</span></p>
                 </div>
                 <div class="card__footer"></div>
               </article>

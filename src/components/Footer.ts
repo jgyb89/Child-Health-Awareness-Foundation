@@ -1,5 +1,6 @@
 import { CONTACT_INFO, LOGO_WHITE_URL, SITE_MOTTO, SITE_NAME } from '../config/site.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon } from '../lib/icons.ts';
 
 export function renderFooter(): string {
   const year = new Date().getFullYear();
@@ -53,11 +54,10 @@ export function renderFooter(): string {
           <div>
             <h2 class="footer-heading">Dhaka Head Office</h2>
             <address class="footer-address">
-              <p>${escapeHtml(CONTACT_INFO.streetAddress)}</p>
-              <p>${escapeHtml(CONTACT_INFO.city)}-${escapeHtml(CONTACT_INFO.postalCode)}, ${escapeHtml(CONTACT_INFO.country)}</p>
-              <p><a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></p>
-              <p><a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a></p>
-              <p>${escapeHtml(CONTACT_INFO.hours)}</p>
+              <p class="icon-line">${renderIcon('location_on', { size: 16 })}<span>${escapeHtml(CONTACT_INFO.streetAddress)}, ${escapeHtml(CONTACT_INFO.city)}-${escapeHtml(CONTACT_INFO.postalCode)}, ${escapeHtml(CONTACT_INFO.country)}</span></p>
+              <p class="icon-line">${renderIcon('call', { size: 16 })}<a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></p>
+              <p class="icon-line">${renderIcon('mail', { size: 16 })}<a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a></p>
+              <p class="icon-line">${renderIcon('schedule', { size: 16 })}<span>${escapeHtml(CONTACT_INFO.hours)}</span></p>
             </address>
             <div style="margin-block-start: 1.25rem;">
               <a class="btn btn--white btn--sm" href="/contact-us/">Contact Our Team</a>

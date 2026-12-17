@@ -956,6 +956,42 @@ a:hover {
   background-color: var(--color-bg-subtle);
 }
 
+.ms-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  pointer-events: none;
+  fill: currentColor;
+}
+
+.icon-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.icon-line .ms-icon {
+  margin-block-start: 0.25rem;
+  color: var(--color-brand);
+}
+
+.heading-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.heading-with-icon .ms-icon {
+  color: var(--color-brand);
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 .card__icon {
   display: inline-flex;
   align-items: center;
@@ -997,10 +1033,24 @@ a:hover {
 .stat-card {
   display: grid;
   gap: 0.45rem;
+  align-content: start;
   padding: 1.75rem 1.5rem;
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
+}
+
+.stat-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  margin-block-end: 0.35rem;
+  border-radius: var(--radius);
+  background-color: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
 }
 
 .stat-card__value {
@@ -1040,6 +1090,13 @@ a:hover {
   background-color: var(--color-surface);
 }
 
+.pathway-step__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .pathway-step__num {
   display: inline-flex;
   align-items: center;
@@ -1052,6 +1109,18 @@ a:hover {
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;
+}
+
+.pathway-step__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius);
+  background-color: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
 }
 
 /* People Portraits */
@@ -1550,6 +1619,10 @@ dialog.lightbox::backdrop {
   display: grid;
   gap: 0.55rem;
   font-size: 0.925rem;
+}
+
+.site-footer .icon-line .ms-icon {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .footer-address a {

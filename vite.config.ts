@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { ROUTES } from './src/routes.ts';
+import { ROUTE_META } from './src/routeMeta.ts';
 
 function escapeAttr(value: string): string {
   return value
@@ -44,7 +44,7 @@ function chafStaticRoutesPlugin(): Plugin {
       const templateHtml = fs.readFileSync(indexFile, 'utf-8');
       const siteOrigin = (process.env.PUBLIC_SITE_URL || 'https://bd-chaf.com').replace(/\/$/, '');
 
-      for (const route of ROUTES) {
+      for (const route of ROUTE_META) {
         const canonical = `${siteOrigin}${route.path}`;
         const robotsTag = route.noindex
           ? '\n    <meta name="robots" content="noindex,follow" />'

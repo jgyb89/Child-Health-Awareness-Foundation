@@ -2,6 +2,7 @@ import { renderInquiryForm } from '../components/InquiryForm.ts';
 import { BANK_DONATION_INFO, CONTACT_INFO } from '../config/site.ts';
 import { HOMEPAGE_MEDIA } from '../data/programs.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon } from '../lib/icons.ts';
 import { renderPageHero } from './shared.ts';
 
 export function renderGetInvolvedHubPage(): string {
@@ -17,7 +18,10 @@ export function renderGetInvolvedHubPage(): string {
       <div class="container">
         <div class="grid grid--3">
           <article class="card">
-            <span class="eyebrow">Direct Giving</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('volunteer_activism', { size: 22 })}</div>
+              <span class="eyebrow">Direct Giving</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Donate</h2>
               <p>Contribute via direct bank transfer in Dhaka or coordinate an overseas donation with our team.</p>
@@ -28,7 +32,10 @@ export function renderGetInvolvedHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Medical &amp; Allied Health</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('stethoscope', { size: 22 })}</div>
+              <span class="eyebrow">Medical &amp; Allied Health</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Volunteer or Intern</h2>
               <p>Physicians, surgeons, nurses, speech therapists, and nutritionists welcome for clinical rotations (2-week minimum).</p>
@@ -39,7 +46,10 @@ export function renderGetInvolvedHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Community Action</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('campaign', { size: 22 })}</div>
+              <span class="eyebrow">Community Action</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Fundraise</h2>
               <p>Host a school drive, sporting challenge, or crowdfunding campaign with proceeds dedicated to patient care.</p>
@@ -50,7 +60,10 @@ export function renderGetInvolvedHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Foundation Governance</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('groups', { size: 22 })}</div>
+              <span class="eyebrow">Foundation Governance</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Membership</h2>
               <p>Join as a General Member, Life Member, Patron, or Volunteer Member to support CHAF’s mission long term.</p>
@@ -61,7 +74,10 @@ export function renderGetInvolvedHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Careers</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('work', { size: 22 })}</div>
+              <span class="eyebrow">Careers</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Job Opportunity</h2>
               <p>Check current employment announcements and submit a general expression of interest to our Dhaka office.</p>
@@ -97,7 +113,7 @@ export function renderDonatePage(): string {
             </div>
 
             <div class="callout">
-              <h2>Direct Bank Deposit Details</h2>
+              <h2 class="heading-with-icon">${renderIcon('account_balance', { size: 24 })}<span>Direct Bank Deposit Details</span></h2>
               <p><strong>Account Name:</strong> ${escapeHtml(BANK_DONATION_INFO.accountName)}</p>
               <p><strong>Bank:</strong> ${escapeHtml(BANK_DONATION_INFO.bankName)}</p>
               <p><strong>Branch:</strong> ${escapeHtml(BANK_DONATION_INFO.branch)}</p>
@@ -153,7 +169,7 @@ export function renderFundraisePage(): string {
                 .map(
                   (idea) => `
                     <li>
-                      <span class="check-list__mark" aria-hidden="true">&#10003;</span>
+                      <span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span>
                       <span>${escapeHtml(idea)}</span>
                     </li>
                   `,
@@ -272,7 +288,10 @@ export function renderMembershipPage(): string {
       <div class="container">
         <div class="grid grid--2" style="margin-block-end: 3rem;">
           <article class="card">
-            <span class="eyebrow">BDT 100 / Month</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('groups', { size: 22 })}</div>
+              <span class="eyebrow">BDT 100 / Month</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">General Members</h2>
               <p>Open to citizens of Bangladesh admitted by the Executive Committee (including founding signatories). General Members hold one vote each, provided subscription dues are current within a two-year window.</p>
@@ -281,7 +300,10 @@ export function renderMembershipPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">BDT 10,000 Minimum</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('workspace_premium', { size: 22 })}</div>
+              <span class="eyebrow">BDT 10,000 Minimum</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Life Members</h2>
               <p>Individuals committed to CHAF’s constitution and humanitarian objectives who make a minimum one-time contribution of BDT 10,000.</p>
@@ -290,7 +312,10 @@ export function renderMembershipPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Distinguished Supporters</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('handshake', { size: 22 })}</div>
+              <span class="eyebrow">Distinguished Supporters</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Patrons</h2>
               <p>Eminent individuals, associations, or partner institutions invited by the Executive Committee to champion CHAF’s mission (non-voting).</p>
@@ -299,7 +324,10 @@ export function renderMembershipPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">No Admission Fee</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('volunteer_activism', { size: 22 })}</div>
+              <span class="eyebrow">No Admission Fee</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Volunteer Members</h2>
               <p>Committed individuals admitted by the Executive Committee to support outreach and operations without an admission fee (non-voting).</p>

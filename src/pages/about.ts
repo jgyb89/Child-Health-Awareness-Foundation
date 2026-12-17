@@ -6,7 +6,16 @@ import {
 } from '../data/people.ts';
 import { PARTNER_CENTERS, PROGRAM_GOALS, type PartnerCenter } from '../data/programs.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon, type IconName } from '../lib/icons.ts';
 import { renderCtaBand, renderPageHero } from './shared.ts';
+
+const GOAL_ICONS: readonly IconName[] = [
+  'healing',
+  'record_voice_over',
+  'health_and_safety',
+  'diversity_3',
+  'local_hospital',
+];
 
 function renderPersonCard(person: (typeof TEAM_MEMBERS)[number]): string {
   return `
@@ -147,9 +156,12 @@ export function renderAboutChafPage(): string {
       <div class="container">
         <div class="grid grid--2">
           ${PROGRAM_GOALS.map(
-            (goal) => `
+            (goal, idx) => `
               <article class="card">
-                <span class="eyebrow">${escapeHtml(goal.number)}</span>
+                <div class="card__head">
+                  <div class="card__icon">${renderIcon(GOAL_ICONS[idx] ?? 'healing', { size: 22 })}</div>
+                  <span class="eyebrow">${escapeHtml(goal.number)}</span>
+                </div>
                 <div class="card__body">
                   <h2 class="card__title">${escapeHtml(goal.title)}</h2>
                   <ul class="check-list">
@@ -157,7 +169,7 @@ export function renderAboutChafPage(): string {
                       .map(
                         (s) => `
                           <li>
-                            <span class="check-list__mark" aria-hidden="true">&#10003;</span>
+                            <span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span>
                             <span>${escapeHtml(s)}</span>
                           </li>
                         `,
@@ -340,7 +352,7 @@ export function renderOurCentersPage(): string {
                 <span class="eyebrow">${escapeHtml(center.region)}</span>
                 <div class="card__body">
                   <h2 class="card__title">${escapeHtml(center.name)}</h2>
-                  <p>${escapeHtml(center.location)}</p>
+                  <p class="icon-line">${renderIcon('location_on', { size: 18 })}<span>${escapeHtml(center.location)}</span></p>
                 </div>
                 <div class="card__footer">
                   <a href="/contact-us/">Request Referral &rarr;</a>

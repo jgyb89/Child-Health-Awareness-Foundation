@@ -10,12 +10,27 @@ import {
   PROGRAM_PILLARS,
 } from '../data/programs.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon, type IconName } from '../lib/icons.ts';
 
-const VALUE_ICONS = [
-  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12.5l1.75 1.75L15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8L3.5 9.1l5.9-.8L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+const IMPACT_ICONS: readonly IconName[] = [
+  'surgical',
+  'medical_services',
+  'local_hospital',
+  'health_and_safety',
+];
+
+const PATHWAY_ICONS: readonly IconName[] = [
+  'nutrition',
+  'healing',
+  'record_voice_over',
+  'dentistry',
+];
+
+const VALUE_ICONS: readonly IconName[] = [
+  'verified_user',
+  'fact_check',
+  'volunteer_activism',
+  'workspace_premium',
 ];
 
 export function renderHomePage(): string {
@@ -73,8 +88,9 @@ export function renderHomePage(): string {
       <div class="container">
         <div class="stats-grid">
           ${IMPACT_METRICS.map(
-            (metric) => `
+            (metric, idx) => `
               <article class="stat-card">
+                <div class="stat-card__icon">${renderIcon(IMPACT_ICONS[idx] ?? 'medical_services', { size: 22 })}</div>
                 <p class="stat-card__value">${escapeHtml(metric.value)}</p>
                 <h2 class="stat-card__label">${escapeHtml(metric.label)}</h2>
                 <p class="stat-card__note">${escapeHtml(metric.detail)}</p>
@@ -135,9 +151,12 @@ export function renderHomePage(): string {
 
         <div class="pathway-grid">
           ${CARE_PATHWAY.map(
-            (item) => `
+            (item, idx) => `
               <article class="pathway-step">
-                <span class="pathway-step__num">${escapeHtml(item.step)}</span>
+                <div class="pathway-step__head">
+                  <span class="pathway-step__num">${escapeHtml(item.step)}</span>
+                  <span class="pathway-step__icon">${renderIcon(PATHWAY_ICONS[idx] ?? 'healing', { size: 20 })}</span>
+                </div>
                 <h3>${escapeHtml(item.title)}</h3>
                 <p>${escapeHtml(item.description)}</p>
               </article>
@@ -174,7 +193,7 @@ export function renderHomePage(): string {
               ${PROGRAM_PILLARS.map(
                 (pillar) => `
                   <li>
-                    <span class="check-list__mark" aria-hidden="true">&#10003;</span>
+                    <span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span>
                     <span>${escapeHtml(pillar)}</span>
                   </li>
                 `,
@@ -204,7 +223,7 @@ export function renderHomePage(): string {
           ${CORE_VALUES.map(
             (val, idx) => `
               <article class="card">
-                <div class="card__icon">${VALUE_ICONS[idx] ?? ''}</div>
+                <div class="card__icon">${renderIcon(VALUE_ICONS[idx] ?? 'verified_user', { size: 24 })}</div>
                 <div class="card__body">
                   <h3 class="card__title">${escapeHtml(val.title)}</h3>
                   <p>${escapeHtml(val.summary)}</p>
@@ -309,10 +328,10 @@ export function renderHomePage(): string {
 
             <div class="callout callout--neutral">
               <h3>Direct Office &amp; Bank Details</h3>
-              <p><strong>Address:</strong> ${escapeHtml(CONTACT_INFO.streetAddress)}, ${escapeHtml(CONTACT_INFO.city)}-${escapeHtml(CONTACT_INFO.postalCode)}</p>
-              <p><strong>Phone:</strong> <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></p>
-              <p><strong>Email:</strong> <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a></p>
-              <p><strong>Donations (${escapeHtml(BANK_DONATION_INFO.bankName)}):</strong> A/C ${escapeHtml(BANK_DONATION_INFO.accountNumber)} (${escapeHtml(BANK_DONATION_INFO.branch)})</p>
+              <p class="icon-line">${renderIcon('location_on', { size: 18 })}<span><strong>Address:</strong> ${escapeHtml(CONTACT_INFO.streetAddress)}, ${escapeHtml(CONTACT_INFO.city)}-${escapeHtml(CONTACT_INFO.postalCode)}</span></p>
+              <p class="icon-line">${renderIcon('call', { size: 18 })}<span><strong>Phone:</strong> <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></span></p>
+              <p class="icon-line">${renderIcon('mail', { size: 18 })}<span><strong>Email:</strong> <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a></span></p>
+              <p class="icon-line">${renderIcon('account_balance', { size: 18 })}<span><strong>Donations (${escapeHtml(BANK_DONATION_INFO.bankName)}):</strong> A/C ${escapeHtml(BANK_DONATION_INFO.accountNumber)} (${escapeHtml(BANK_DONATION_INFO.branch)})</span></p>
             </div>
           </div>
 

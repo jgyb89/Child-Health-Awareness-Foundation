@@ -8,7 +8,18 @@ import {
   type PatientStory,
 } from '../data/programs.ts';
 import { escapeHtml } from '../lib/html.ts';
+import { renderIcon, type IconName } from '../lib/icons.ts';
 import { renderCtaBand, renderPageHero } from './shared.ts';
+
+const CLEFT_GUIDE_ICONS: readonly IconName[] = [
+  'stethoscope',
+  'healing',
+  'child_care',
+  'surgical',
+  'dentistry',
+  'medical_services',
+  'record_voice_over',
+];
 
 export function renderProjectsHubPage(): string {
   return `
@@ -23,7 +34,10 @@ export function renderProjectsHubPage(): string {
       <div class="container">
         <div class="grid grid--2">
           <article class="card">
-            <span class="eyebrow">19 Documented Milestones</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('medical_services', { size: 22 })}</div>
+              <span class="eyebrow">19 Documented Milestones</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Our Activities &amp; Community Outreach</h2>
               <p>From over 12,000 free cleft surgeries to Rohingya medical camps, garment worker screenings, and emergency disaster relief.</p>
@@ -34,7 +48,10 @@ export function renderProjectsHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">20 Partner Hospitals</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('healing', { size: 22 })}</div>
+              <span class="eyebrow">20 Partner Hospitals</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Smile Train Cleft Lip &amp; Palate Project</h2>
               <p>Comprehensive, zero-cost surgical reconstruction, speech therapy, and nutritional counseling for children and families.</p>
@@ -45,7 +62,10 @@ export function renderProjectsHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Clinical Outcomes</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('monitoring', { size: 22 })}</div>
+              <span class="eyebrow">Clinical Outcomes</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">At a Glance Achievements</h2>
               <p>Early surgical milestones, occupational health screening for 6,000+ garment workers, vascular anomalies, and national hospital networks.</p>
@@ -56,7 +76,10 @@ export function renderProjectsHubPage(): string {
           </article>
 
           <article class="card">
-            <span class="eyebrow">Patient Voices</span>
+            <div class="card__head">
+              <div class="card__icon">${renderIcon('favorite', { size: 22 })}</div>
+              <span class="eyebrow">Patient Voices</span>
+            </div>
             <div class="card__body">
               <h2 class="card__title">Success Stories</h2>
               <p>Read how Israt Jahan Shifa, Sadia Akter, Mostafizur Rahman, and Bijoy Mondal regained health, speech, and community dignity.</p>
@@ -97,7 +120,7 @@ export function renderActivitiesPage(): string {
             ${PROGRAM_PILLARS.map(
               (pillar) => `
                 <li>
-                  <span class="check-list__mark" aria-hidden="true">&#10003;</span>
+                  <span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span>
                   <span>${escapeHtml(pillar)}</span>
                 </li>
               `,
@@ -175,10 +198,10 @@ export function renderCleftProjectsPage(): string {
         <div class="callout" style="margin-block-end: 3rem;">
           <h2>What Every Smile Train–CHAF Center Provides at Zero Cost</h2>
           <ul class="check-list">
-            <li><span class="check-list__mark" aria-hidden="true">&#10003;</span><span>Free single or staged cleft lip, palate, and craniofacial surgeries—with zero surgical, medicine, hospital bed, or meal charges.</span></li>
-            <li><span class="check-list__mark" aria-hidden="true">&#10003;</span><span>Free post-operative speech therapy at CARe Medical College Hospital for children aged three and older.</span></li>
-            <li><span class="check-list__mark" aria-hidden="true">&#10003;</span><span>Free certified nutritional counseling and infant feeding supplements at CARe Medical College Hospital.</span></li>
-            <li><span class="check-list__mark" aria-hidden="true">&#10003;</span><span>Travel cost reimbursement for families facing severe financial hardship, plus planned orthodontic support.</span></li>
+            <li><span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span><span>Free single or staged cleft lip, palate, and craniofacial surgeries—with zero surgical, medicine, hospital bed, or meal charges.</span></li>
+            <li><span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span><span>Free post-operative speech therapy at CARe Medical College Hospital for children aged three and older.</span></li>
+            <li><span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span><span>Free certified nutritional counseling and infant feeding supplements at CARe Medical College Hospital.</span></li>
+            <li><span class="check-list__mark" aria-hidden="true">${renderIcon('check', { size: 16 })}</span><span>Travel cost reimbursement for families facing severe financial hardship, plus planned orthodontic support.</span></li>
           </ul>
         </div>
 
@@ -193,9 +216,12 @@ export function renderCleftProjectsPage(): string {
 
         <div class="grid grid--2">
           ${CLEFT_CLINICAL_GUIDES.map(
-            (guide) => `
+            (guide, idx) => `
               <article class="card">
-                ${guide.timing ? `<span class="eyebrow">${escapeHtml(guide.timing)}</span>` : '<span></span>'}
+                <div class="card__head">
+                  <div class="card__icon">${renderIcon(CLEFT_GUIDE_ICONS[idx] ?? 'healing', { size: 22 })}</div>
+                  ${guide.timing ? `<span class="eyebrow">${escapeHtml(guide.timing)}</span>` : ''}
+                </div>
                 <div class="card__body">
                   <h3 class="card__title">${escapeHtml(guide.title)}</h3>
                   <p>${escapeHtml(guide.summary)}</p>
