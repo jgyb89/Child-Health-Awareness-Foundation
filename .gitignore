@@ -9,6 +9,10 @@ dist/
 # Large unoptimized video master (keep locally; deploy CHAF-Banner-Loop-optimized.mp4)
 public/CHAF-Banner-Loop-web-safe.mp4
 
+# Local archive of raw WordPress uploads dump (usable assets live in public/images/)
+/_wp-uploads-archive/
+Media/
+
 # Environment variables (keep template tracked)
 .env
 .env.*

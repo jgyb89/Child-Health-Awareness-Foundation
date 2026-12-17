@@ -157,7 +157,7 @@ document.addEventListener('click', (event) => {
 
   const url = new URL(anchor.href, window.location.origin);
   if (url.origin !== window.location.origin) return;
-  if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('.jpg')) return;
+  if (/\.(?:mp4|webm|jpg|jpeg|png|webp|svg|gif|pdf)$/i.test(url.pathname)) return;
 
   event.preventDefault();
   navigate(`${url.pathname}${url.search}${url.hash}`);

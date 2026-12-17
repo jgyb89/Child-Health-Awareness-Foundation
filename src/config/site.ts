@@ -42,12 +42,18 @@ export const DEFAULT_META_DESCRIPTION =
   'Child Health Awareness Foundation (CHAF) is a Dhaka-based nonprofit delivering free cleft lip and palate surgery, speech therapy, nutritional counseling, and maternal-child healthcare across Bangladesh.';
 
 export function resolveWpMedia(path: string): string {
-  const origin = (import.meta.env?.PUBLIC_WORDPRESS_MEDIA_ORIGIN || 'https://bd-chaf.com').replace(
-    /\/$/,
-    '',
-  );
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${origin}${normalizedPath}`;
+  if (normalizedPath.startsWith('/wp-content/uploads/')) {
+    return `/images/${normalizedPath.slice('/wp-content/uploads/'.length)}`;
+  }
+  if (normalizedPath.startsWith('/images/')) {
+    return normalizedPath;
+  }
+  const origin = (import.meta.env?.PUBLIC_WORDPRESS_MEDIA_ORIGIN || '').replace(/\/$/, '');
+  return origin ? `${origin}${normalizedPath}` : normalizedPath;
 }
 
 export const LOGO_WHITE_URL = resolveWpMedia(
